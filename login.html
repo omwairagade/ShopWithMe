@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login | Shop With Me</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #2563eb, #1e3a8a);
+    }
+
+    .login-container {
+      width: 400px;
+      padding: 40px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      color: white;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 35px;
+    }
+
+    .input-box {
+      margin-bottom: 20px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .password-box {
+      position: relative;
+    }
+
+    .show-password {
+      position: absolute;
+      right: 15px;
+      top: 14px;
+      cursor: pointer;
+      color: black;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    .register-btn {
+      background: white;
+      color: #2563eb;
+    }
+
+    .login-btn {
+      background: #111827;
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+
+    .remember-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      .login-container {
+        width: 90%;
+        padding: 30px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <h2>Login 🔐</h2>
+
+    <div class="input-box">
+      <input type="email"
+        id="email"
+        placeholder="Enter Email">
+    </div>
+
+    <div class="input-box password-box">
+
+      <input type="password"
+        id="password"
+        placeholder="Enter Password">
+
+      <span class="show-password"
+        onclick="togglePassword()">
+        👁️
+      </span>
+
+    </div>
+
+    <div class="remember-box">
+      <input type="checkbox" id="remember">
+      <label for="remember">Remember Me</label>
+    </div>
+
+    <div class="buttons">
+
+      <button class="register-btn"
+        onclick="register()">
+        Register
+      </button>
+
+      <button class="login-btn"
+        onclick="login()">
+        Login
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // DEFAULT USER
+
+    if (!localStorage.getItem("admin@gmail.com")) {
+
+      localStorage.setItem(
+        "admin@gmail.com",
+        "1234"
+      );
+    }
+
+    // REGISTER
+
+    function register() {
+
+      const email =
+        document.getElementById("email").value;
+
+      const password =
+        document.getElementById("password").value;
+
+      if (!email || !password) {
+
+        showToast("Enter All Details ❌");
+
+        return;
+      }
+
+      if (password.length < 4) {
+
+        showToast("Password Too Short ❌");
+
+        return;
+      }
+
+      localStorage.setItem(email, password);
+
+      showToast("User Registered ✅");
+    }
+
+    // LOGIN
+
+    function login() {
+
+      const email =
+        document.getElementById("email").value;
+
+      const password =
+        document.getElementById("password").value;
+
+      const storedPassword =
+        localStorage.getItem(email);
+
+      if (storedPassword === password) {
+
+        localStorage.setItem(
+          "loggedInUser",
+          email
+        );
+
+        showToast("Login Successful 🎉");
+
+        setTimeout(() => {
+
+          window.location.href =
+            "index.html";
+
+        }, 1000);
+
+      } else {
+
+        showToast("Invalid Credentials ❌");
+      }
+    }
+
+    // PASSWORD TOGGLE
+
+    function togglePassword() {
+
+      const password =
+        document.getElementById("password");
+
+      if (password.type === "password") {
+
+        password.type = "text";
+
+      } else {
+
+        password.type = "password";
+      }
+    }
+
+    // TOAST MESSAGE
+
+    function showToast(message) {
+
+      const toast =
+        document.createElement("div");
+
+      toast.innerText = message;
+
+      toast.classList.add("toast");
+
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+
+        toast.remove();
+
+      }, 3000);
+    }
+
+  </script>
+
+</body>
+
+</html>

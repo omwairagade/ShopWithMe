@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Shop With Me</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="logo-section">
+      <img src="images/logo.png" alt="logo" class="logo">
+      <h1>Shop With Me</h1>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search products..."
+        onkeyup="searchProducts()">
+    </div>
+
+    <div class="nav-buttons">
+
+      <span id="welcome"></span>
+
+      <button class="dark-btn" onclick="toggleDarkMode()">
+        🌙
+      </button>
+
+      <button class="cart-btn">
+        🛒 Cart <span id="cart-count">0</span>
+      </button>
+
+      <button class="logout-btn" onclick="logout()">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+
+    <h2>Big Summer Sale 🔥</h2>
+
+    <p>Up to 50% OFF on Top Brands</p>
+
+    <button class="shop-btn">
+      Shop Now
+    </button>
+
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section-title">
+    <h2>Trending Products</h2>
+  </section>
+
+  <div id="products" class="grid"></div>
+
+  <!-- CART -->
+  <section class="section-title">
+    <h2>Your Cart 🛒</h2>
+  </section>
+
+  <div id="cart" class="grid"></div>
+
+  <!-- CHECKOUT BUTTON -->
+  <div class="checkout-section">
+    <button class="checkout-btn" onclick="goToCheckout()">
+      Proceed to Checkout 🧾
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div>
+      <h3>Shop With Me</h3>
+      <p>Your Trusted Online Store</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p>Home</p>
+      <p>Products</p>
+      <p>Cart</p>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p>Email: ShopWithMe@gmail.com</p>
+    </div>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Payment | Shop With Me</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #2563eb, #1e3a8a);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: white;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 40px;
+    }
+
+    .payment-container {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+    }
+
+    .payment-left,
+    .payment-right {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .payment-methods {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .method-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      background: white;
+      color: #2563eb;
+      transition: 0.3s ease;
+      font-weight: 600;
+    }
+
+    .method-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .payment-form {
+      margin-top: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .pay-btn {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: #10b981;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .pay-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .total {
+      font-size: 22px;
+      margin-top: 20px;
+    }
+
+    .qr-box {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .qr-box img {
+      width: 220px;
+      border-radius: 20px;
+      background: white;
+      padding: 10px;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 6px solid rgba(255,255,255,0.3);
+      border-top: 6px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+      display: none;
+    }
+
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+
+      .payment-container {
+        grid-template-columns: 1fr;
+      }
+
+      .payment-methods {
+        flex-direction: column;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1>💳 Payment Gateway</h1>
+
+  <div class="payment-container">
+
+    <!-- LEFT -->
+
+    <div class="payment-left">
+
+      <h2>Select Payment Method</h2>
+
+      <div class="payment-methods">
+
+        <button class="method-btn"
+          onclick="showCard()">
+          💳 Card
+        </button>
+
+        <button class="method-btn"
+          onclick="showUPI()">
+          📱 UPI
+        </button>
+
+        <button class="method-btn"
+          onclick="showCOD()">
+          🚚 COD
+        </button>
+
+      </div>
+
+      <div id="paymentForm" class="payment-form"></div>
+
+      <div class="loader" id="loader"></div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="payment-right">
+
+      <h2>Order Summary</h2>
+
+      <div id="summary"></div>
+
+      <div class="total">
+        Total: ₹<span id="total">0</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const cart =
+      JSON.parse(localStorage.getItem("cart")) || [];
+
+    const summary =
+      document.getElementById("summary");
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+      const itemTotal =
+        item.price * item.quantity;
+
+      total += itemTotal;
+
+      summary.innerHTML += `
+
+        <div class="summary-item">
+
+          <span>
+            ${item.name} × ${item.quantity}
+          </span>
+
+          <span>
+            ₹${itemTotal}
+          </span>
+
+        </div>
+
+      `;
+    });
+
+    document.getElementById("total")
+      .innerText = total;
+
+    // CARD PAYMENT
+
+    function showCard() {
+
+      document.getElementById("paymentForm")
+        .innerHTML = `
+
+        <h3>💳 Card Payment</h3>
+
+        <input
+          type="text"
+          placeholder="Card Number">
+
+        <input
+          type="text"
+          placeholder="Card Holder Name">
+
+        <input
+          type="text"
+          placeholder="Expiry Date">
+
+        <input
+          type="password"
+          placeholder="CVV">
+
+        <button class="pay-btn"
+          onclick="payNow()">
+
+          Pay ₹${total}
+
+        </button>
+
+      `;
+    }
+
+    // UPI PAYMENT
+
+    function showUPI() {
+
+      document.getElementById("paymentForm")
+        .innerHTML = `
+
+        <h3>📱 UPI Payment</h3>
+
+        <input
+          type="text"
+          placeholder="Enter UPI ID">
+
+        <div class="qr-box">
+
+          <p>OR Scan QR</p>
+
+          <img src="images/qr.png">
+
+        </div>
+
+        <button class="pay-btn"
+          onclick="payNow()">
+
+          Pay ₹${total}
+
+        </button>
+
+      `;
+    }
+
+    // CASH ON DELIVERY
+
+    function showCOD() {
+
+      document.getElementById("paymentForm")
+        .innerHTML = `
+
+        <h3>🚚 Cash On Delivery</h3>
+
+        <p style="margin-top:15px;">
+          Pay when your order arrives.
+        </p>
+
+        <button class="pay-btn"
+          onclick="payNow()">
+
+          Confirm Order
+
+        </button>
+
+      `;
+    }
+
+    // PAYMENT PROCESS
+
+    function payNow() {
+
+      showToast("Processing Payment...");
+
+      const loader =
+        document.getElementById("loader");
+
+      loader.style.display = "block";
+
+      setTimeout(() => {
+
+        loader.style.display = "none";
+
+        showToast("Payment Successful 🎉");
+
+        localStorage.removeItem("cart");
+
+        setTimeout(() => {
+
+          window.location.href =
+            "receipt.html";
+
+        }, 1500);
+
+      }, 2500);
+    }
+
+    // TOAST
+
+    function showToast(message) {
+
+      const toast =
+        document.createElement("div");
+
+      toast.innerText = message;
+
+      toast.classList.add("toast");
+
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+
+        toast.remove();
+
+      }, 3000);
+    }
+
+    // DEFAULT VIEW
+
+    showCard();
+
+  </script>
+
+</body>
+
+</html>

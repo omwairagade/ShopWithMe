@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Order Receipt | Shop With Me</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f3f4f6;
+      padding: 40px 20px;
+      color: #111827;
+    }
+
+    .receipt-container {
+      max-width: 1100px;
+      margin: auto;
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .success-box {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .success-icon {
+      font-size: 70px;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+
+      0% {
+        transform: scale(0);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .success-box h1 {
+      margin-top: 15px;
+      font-size: 40px;
+      color: #10b981;
+    }
+
+    .success-box p {
+      color: #6b7280;
+      margin-top: 10px;
+    }
+
+    .top-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .info-card {
+      background: #f9fafb;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .info-card h3 {
+      margin-bottom: 10px;
+      color: #2563eb;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+
+    th {
+      background: #111827;
+      color: white;
+      padding: 15px;
+      text-align: left;
+    }
+
+    td {
+      padding: 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background: #f9fafb;
+    }
+
+    .summary {
+      margin-top: 30px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .summary-box {
+      width: 350px;
+      background: #f9fafb;
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    .summary-box p {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0;
+    }
+
+    .summary-box hr {
+      margin: 15px 0;
+    }
+
+    .delivery {
+      margin-top: 30px;
+      padding: 20px;
+      background: #ecfeff;
+      border-left: 6px solid #06b6d4;
+      border-radius: 12px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+
+    .home-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .print-btn {
+      background: #111827;
+      color: white;
+    }
+
+    .download-btn {
+      background: #10b981;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+
+      .receipt-container {
+        padding: 20px;
+      }
+
+      table {
+        font-size: 14px;
+      }
+
+      .summary {
+        justify-content: center;
+      }
+
+      .summary-box {
+        width: 100%;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="receipt-container">
+
+    <!-- SUCCESS -->
+
+    <div class="success-box">
+
+      <div class="success-icon">
+        ✅
+      </div>
+
+      <h1>Order Placed Successfully</h1>
+
+      <p>
+        Thank you for shopping with us 🎉
+      </p>
+
+    </div>
+
+    <!-- ORDER INFO -->
+
+    <div class="top-info">
+
+      <div class="info-card">
+
+        <h3>Customer</h3>
+
+        <p id="user"></p>
+
+      </div>
+
+      <div class="info-card">
+
+        <h3>Order ID</h3>
+
+        <p id="orderId"></p>
+
+      </div>
+
+      <div class="info-card">
+
+        <h3>Shipping Address</h3>
+
+        <p id="address"></p>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCTS TABLE -->
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>Product</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Subtotal</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody id="items"></tbody>
+
+    </table>
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+      <div class="summary-box">
+
+        <p>
+          <span>Subtotal</span>
+          <span id="subtotal"></span>
+        </p>
+
+        <p>
+          <span>Shipping</span>
+          <span>₹100</span>
+        </p>
+
+        <p>
+          <span>Discount</span>
+          <span>- ₹0</span>
+        </p>
+
+        <hr>
+
+        <p>
+          <strong>Total</strong>
+          <strong id="total"></strong>
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- DELIVERY -->
+
+    <div class="delivery">
+
+      🚚 Estimated Delivery:
+      <strong id="deliveryDate"></strong>
+
+    </div>
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+      <button class="home-btn"
+        onclick="goHome()">
+
+        Go Home 🏠
+
+      </button>
+
+      <button class="print-btn"
+        onclick="window.print()">
+
+        Print Receipt 🖨️
+
+      </button>
+
+      <button class="download-btn"
+        onclick="downloadReceipt()">
+
+        Download Invoice 📥
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // LOAD DATA
+
+    const user =
+      localStorage.getItem("loggedInUser");
+
+    const cart =
+      JSON.parse(localStorage.getItem("cart")) || [];
+
+    const address =
+      localStorage.getItem("address");
+
+    // ORDER ID
+
+    const orderId =
+      "ORD" + Math.floor(Math.random() * 1000000);
+
+    // DELIVERY DATE
+
+    const today = new Date();
+
+    today.setDate(today.getDate() + 5);
+
+    const deliveryDate =
+      today.toDateString();
+
+    document.getElementById("deliveryDate")
+      .innerText = deliveryDate;
+
+    // DISPLAY INFO
+
+    document.getElementById("user")
+      .innerText = `👤 ${user}`;
+
+    document.getElementById("orderId")
+      .innerText = orderId;
+
+    document.getElementById("address")
+      .innerText = address;
+
+    // ITEMS
+
+    let subtotal = 0;
+
+    const items =
+      document.getElementById("items");
+
+    cart.forEach(item => {
+
+      const itemTotal =
+        item.price * item.quantity;
+
+      subtotal += itemTotal;
+
+      items.innerHTML += `
+
+        <tr>
+
+          <td>${item.name}</td>
+
+          <td>₹${item.price}</td>
+
+          <td>${item.quantity}</td>
+
+          <td>₹${itemTotal}</td>
+
+        </tr>
+
+      `;
+    });
+
+    const total =
+      subtotal + 100;
+
+    document.getElementById("subtotal")
+      .innerText = `₹${subtotal}`;
+
+    document.getElementById("total")
+      .innerText = `₹${total}`;
+
+    // SAVE ORDER
+
+    localStorage.setItem(
+      "lastOrderId",
+      orderId
+    );
+
+    // GO HOME
+
+    function goHome() {
+
+      window.location.href =
+        "index.html";
+    }
+
+    // DOWNLOAD RECEIPT
+
+    function downloadReceipt() {
+
+      alert(
+        "Invoice Download Started 📥"
+      );
+    }
+
+  </script>
+
+</body>
+
+</html>
